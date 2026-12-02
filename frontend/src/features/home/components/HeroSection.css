@@ -97,19 +97,21 @@
   width: 100%;
   max-width: 480px;
   height: auto;
-  margin-top: clamp(-90px, -5.5vw, -32px);
+  margin-top: clamp(-40px, -2.5vw, -16px);
   align-self: end;
   justify-self: center;
   filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.25));
   /* may rise above the panel, but never hang below it */
-  clip-path: inset(-200px -60px 0 -60px);
+  /* shifted down; the bottom inset trims the same amount so it ends at the panel edge */
+  translate: 0 50px;
+  clip-path: inset(-200px -60px 50px -60px);
 }
 
 @media (max-width: 900px) {
   .hero-panel { margin-top: 32px; }
   .hero-panel-inner { grid-template-columns: 1fr; min-height: 0; }
   .hero-centered-content { padding-bottom: 8px; }
-  .hero-person { max-width: 260px; margin-top: 0; }
+  .hero-person { max-width: 260px; margin-top: 0; translate: none; clip-path: none; }
 }
 
 /* =====================================================
