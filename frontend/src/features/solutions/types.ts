@@ -22,7 +22,6 @@ export interface SolutionContent {
   process: { title: string; steps: { title: string; text: string }[] };
   checklist?: { title: string; intro: string; items: string[] };
   faqs: FaqItem[];
-  related: { label: string; href: string }[];
   audience?: string;
   cta: { title: string; text: string };
 }

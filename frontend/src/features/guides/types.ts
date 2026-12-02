@@ -18,5 +18,4 @@ export interface Guide {
   updated: string;
   sections: GuideSection[];
   faqs: FaqItem[];
-  related: { label: string; href: string }[];
 }

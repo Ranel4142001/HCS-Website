@@ -107,7 +107,7 @@ One folder per part of the site. Everything that part needs sits together, so a 
 
 | Feature | What it powers | Notable files |
 |---|---|---|
-| `home/` | The home page sections | `HeroSection` (headline and banner), `HeroDemo` (the portal walkthrough video), `WorkflowsSection`, `DashboardPreviewSection`, `BenefitsSection`, `ExpertiseSection` |
+| `home/` | The home page sections | `HeroSection` (headline and banner), `HeroDemo` (the portal walkthrough video), `WorkflowsSection`, `DashboardPreviewSection`, `ExpertiseSection` |
 | `contact/` | **The quote request form** and everything behind it | `components/`: the two-step form (`RoleStep`, `DetailsStep`, `SuccessPanel`). `validation/contact.schema.ts`: the form's rules. `services/`: `monday.server.ts` (creates the Monday lead), `welcome-email.server.ts` (welcome email and backup alert through Microsoft 365), `turnstile.server.ts` (Cloudflare human check), `lead-guard.ts` (duplicate and repeat-request limits), `phone.ts` (phone formatting and country flags), `lead-source.ts` (which page the lead came from). `server.ts`: the server-only front door used by `app/api/contact`. |
 | `quick-answers/` | The **Quick Answers** chat in the bottom corner | `content/answers.ts`: every question and answer it knows. `lib/matcher.ts`: matches what visitors type, including typos and synonyms. `HandoffForm`: the "talk to a specialist" form inside the chat. |
 | `estimator/` | The **timeline estimator** on the home page | `hooks/useEstimator.ts` (the steps), `content/` (time ranges and plan names). |

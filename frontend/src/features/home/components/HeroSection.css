@@ -245,37 +245,15 @@
    RESPONSIVE BREAKPOINT OVERRIDES (1024px, 768px, 375px)
 ===================================================== */
 
-/* Homepage hero secondary action */
-
-.btn-hcs-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 15px 30px;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  text-decoration: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.btn-hcs-secondary:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.1); }
-
 @media (max-width: 640px) {
   .hero-actions-row { flex-direction: column; align-items: stretch; }
 }
 
 @media (max-width: 640px) {
-  /* Scale the hero headline with the screen; the desktop line break is not needed */
+  /* Scale the hero headline with the screen */
   .hero-main-headline {
     font-size: clamp(2.1rem, 9.5vw, 3rem);
     letter-spacing: -0.022em;
-  }
-  .hero-main-headline br {
-    display: none;
   }
 }
 
@@ -289,12 +267,10 @@
   .hero-person {
     animation: hero-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
   }
-  .btn-hcs-get-touch,
-  .btn-hcs-secondary {
+  .btn-hcs-get-touch {
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .btn-hcs-get-touch:hover,
-  .btn-hcs-secondary:hover {
+  .btn-hcs-get-touch:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px -10px rgba(112, 197, 201, 0.7);
   }

@@ -1,4 +1,3 @@
-import type { Feature } from '@/shared/components/ui/FeatureText';
 import type { IconName } from '@/shared/components/ui/Icon';
 
 export interface ExpertiseItem {
@@ -25,11 +24,3 @@ export interface TabDef {
   label: string;
 }
 
-export interface BenefitItem {
-  num: string;
-  title: string;
-  description: string;
-  badge: string;
-  icon: IconName;
-  detailPoints: Feature[];
-}

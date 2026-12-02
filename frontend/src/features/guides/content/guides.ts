@@ -71,11 +71,6 @@ export const howLongDoesCredentialingTake: Guide = {
       a: 'No one can speed up a plan’s internal review. A service avoids rejections and keeps every application moving, which is where most time is lost.',
     },
   ],
-  related: [
-    { label: 'Estimate your timeline', href: '/#estimator' },
-    { label: 'CAQH ProView guide', href: '/guides/caqh-proview-guide' },
-    { label: 'Provider credentialing', href: '/solutions/cvo-credentialing' },
-  ],
 };
 
 export const caqhProviewGuide: Guide = {
@@ -139,11 +134,6 @@ export const caqhProviewGuide: Guide = {
       a: 'Pending applications and recredentialing may pause. Log in, update anything that changed and re-attest to restore it.',
     },
   ],
-  related: [
-    { label: 'How long does credentialing take?', href: '/guides/how-long-does-credentialing-take' },
-    { label: 'Recredentialing requirements', href: '/guides/recredentialing-requirements' },
-    { label: 'Credentialing for digital health', href: '/who-we-help/digital-health' },
-  ],
 };
 
 export const howToGetCredentialed: Guide = {
@@ -197,11 +187,6 @@ export const howToGetCredentialed: Guide = {
       q: 'What is the difference between credentialing and enrollment?',
       a: 'The terms are often used interchangeably. Strictly, credentialing verifies qualifications, while enrollment sets the provider up with a plan such as Medicare.',
     },
-  ],
-  related: [
-    { label: 'How long does credentialing take?', href: '/guides/how-long-does-credentialing-take' },
-    { label: 'CAQH ProView guide', href: '/guides/caqh-proview-guide' },
-    { label: 'Credentialing for provider groups', href: '/who-we-help/provider-groups' },
   ],
 };
 
@@ -265,11 +250,6 @@ export const recredentialingRequirements: Guide = {
       q: 'Do providers have to re-apply from scratch?',
       a: 'No. Most plans rely on the CAQH profile, so the work is confirming everything is still current.',
     },
-  ],
-  related: [
-    { label: 'CAQH ProView guide', href: '/guides/caqh-proview-guide' },
-    { label: 'Credentialing for health systems', href: '/who-we-help/health-systems' },
-    { label: 'Provider credentialing', href: '/solutions/cvo-credentialing' },
   ],
 };
 
@@ -351,11 +331,6 @@ export const documentsChecklist: Guide = {
       a: 'Yes, but plan the renewal. If a license or malpractice policy expires during credentialing, send the renewed copy as soon as you have it so the file stays current.',
     },
   ],
-  related: [
-    { label: 'CAQH ProView guide', href: '/guides/caqh-proview-guide' },
-    { label: 'Primary source verification explained', href: '/guides/primary-source-verification' },
-    { label: 'Start your credentialing intake', href: '/contact' },
-  ],
 };
 
 export const primarySourceVerification: Guide = {
@@ -422,11 +397,6 @@ export const primarySourceVerification: Guide = {
       a: 'Yes. Hospitals and health plans query the National Practitioner Data Bank for malpractice payments and adverse actions as part of credentialing.',
     },
   ],
-  related: [
-    { label: 'Credentialing documents checklist', href: '/guides/credentialing-documents-checklist' },
-    { label: 'How long does credentialing take?', href: '/guides/how-long-does-credentialing-take' },
-    { label: 'Provider credentialing', href: '/solutions/cvo-credentialing' },
-  ],
 };
 
 export const hospitalPrivileges: Guide = {
@@ -491,11 +461,6 @@ export const hospitalPrivileges: Guide = {
       q: 'Can privileges be granted before the committee meets?',
       a: 'Sometimes, as temporary privileges, within limits set by the hospital’s bylaws.',
     },
-  ],
-  related: [
-    { label: 'Primary source verification explained', href: '/guides/primary-source-verification' },
-    { label: 'How long does credentialing take?', href: '/guides/how-long-does-credentialing-take' },
-    { label: 'Credentialing for health systems', href: '/who-we-help/health-systems' },
   ],
 };
 

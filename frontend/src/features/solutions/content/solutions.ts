@@ -93,11 +93,6 @@ export const cvoCredentialing: SolutionContent = {
       a: 'Licenses, DEA registrations and malpractice coverage are re-checked when they expire, and exclusion and sanctions lists are typically monitored monthly.',
     },
   ],
-  related: [
-    { label: 'Recredentialing requirements', href: '/guides/recredentialing-requirements' },
-    { label: 'CAQH ProView guide', href: '/guides/caqh-proview-guide' },
-    { label: 'Credentialing for medical groups & MSOs', href: '/who-we-help/provider-groups' },
-  ],
   cta: {
     title: 'Give your committee files it can trust',
     text: 'Tell us your volume and standards, and we will show you how our verification process fits.',

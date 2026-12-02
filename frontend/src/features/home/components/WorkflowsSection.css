@@ -12,24 +12,6 @@
   margin: 0 auto 56px;
 }
 
-.workflows-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--teal-700);
-  background: #e8f3f5;
-  padding: 6px 14px;
-  border-radius: 20px;
-  margin-bottom: 16px;
-}
-
-.eyebrow-sparkle svg {
-  width: 14px;
-  height: 14px;
-}
-
 .workflows-head h2 {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   color: var(--ink);

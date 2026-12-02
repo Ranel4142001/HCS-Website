@@ -82,11 +82,6 @@ export const providerGroups: SolutionContent = {
       a: 'Group pricing depends on the number of providers and the services you need. Contact us for a custom quote.',
     },
   ],
-  related: [
-    { label: 'Provider credentialing', href: '/solutions/cvo-credentialing' },
-    { label: 'How long does credentialing take?', href: '/guides/how-long-does-credentialing-take' },
-    { label: 'Pricing', href: '/pricing' },
-  ],
   cta: {
     title: 'Get your next provider credentialed sooner',
     text: 'Tell us how many providers you need credentialed, and we will send a quote and timeline.',
@@ -161,11 +156,6 @@ export const healthSystems: SolutionContent = {
       a: 'Yes. Most health systems use us to add capacity, handle peaks or take on verification and monitoring while their team focuses on committee work.',
     },
   ],
-  related: [
-    { label: 'Provider credentialing & primary source verification', href: '/solutions/cvo-credentialing' },
-    { label: 'Recredentialing requirements', href: '/guides/recredentialing-requirements' },
-    { label: 'Pricing', href: '/pricing' },
-  ],
   cta: {
     title: 'One credentialing process for your whole system',
     text: 'Tell us about your facilities and provider volume, and we will show you how centralization could work.',
@@ -239,11 +229,6 @@ export const digitalHealth: SolutionContent = {
       q: 'Which state license does a telehealth provider need?',
       a: 'Generally the license must cover the state where the patient is located during the visit, not where the provider sits.',
     },
-  ],
-  related: [
-    { label: 'Provider credentialing & primary source verification', href: '/solutions/cvo-credentialing' },
-    { label: 'CAQH ProView guide', href: '/guides/caqh-proview-guide' },
-    { label: 'Pricing', href: '/pricing' },
   ],
   cta: {
     title: 'Credentialing that keeps up with your growth',

@@ -3,4 +3,3 @@ export { HeroSection } from './components/HeroSection';
 export { ExpertiseSection } from './components/ExpertiseSection';
 export { WorkflowsSection } from './components/WorkflowsSection';
 export { DashboardPreviewSection } from './components/DashboardPreviewSection';
-export { BenefitsSection } from './components/BenefitsSection';
