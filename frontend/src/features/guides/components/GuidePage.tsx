@@ -1,7 +1,6 @@
 import React from 'react';
 import { HeaderGuilloche } from '@/shared/components/ui/Guilloche';
 import Link from 'next/link';
-import NextSteps from '@/shared/components/layout/NextSteps';
 import JsonLd from '@/shared/components/seo/JsonLd';
 import { articleSchema, breadcrumbSchema, faqSchema } from '@/shared/lib/seo';
 import type { Guide, GuideSection } from '../types';
@@ -82,12 +81,14 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </div>
         </section>
 
-        <NextSteps links={guide.related}>
-          <div className="guide-cta">
-            <p>Rather have a specialist handle it? Get a quote and a realistic timeline.</p>
-            <Link href="/contact" className="btn-sol-primary">Get a free quote</Link>
+        <section className="sol-section">
+          <div className="container sol-narrow">
+            <div className="guide-cta">
+              <p>Rather have a specialist handle it? Get a quote and a realistic timeline.</p>
+              <Link href="/contact" className="btn-sol-primary">Get a free quote</Link>
+            </div>
           </div>
-        </NextSteps>
+        </section>
       </main>
     </>
   );

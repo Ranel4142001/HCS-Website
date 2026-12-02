@@ -258,20 +258,6 @@ html :is(.btn, .btn-hcs-get-touch, .btn-hcs-secondary, .btn-sol-primary, .btn-so
 
 .sol-step p { font-size: 0.9375rem; color: #4a5d6c; line-height: 1.6; margin: 0; }
 
-.sol-related { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-
-.sol-related a {
-  display: inline-flex;
-  padding: 10px 18px;
-  border: 1.5px solid #c9d8de;
-  border-radius: 999px;
-  color: #123047;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.sol-related a:hover { border-color: #123047; background: #e8f3f5; }
-
 /* Heading on the left, content on the right: the same columns as the solution pages' .sol-body-grid, so every section shares one left edge */
 .sol-split {
   display: grid;
@@ -324,96 +310,6 @@ html :is(.btn, .btn-hcs-get-touch, .btn-hcs-secondary, .btn-sol-primary, .btn-so
 .sol-faq details[open] summary::after { content: '−'; }
 
 .sol-faq details p { margin: 0 0 18px; color: #4a5d6c; line-height: 1.7; }
-
-/* Next steps as a compact panel: title on the left, link cards on the right */
-.next-steps-band { padding: 56px 0; background: #ffffff; }
-
-.next-steps-panel {
-  display: grid;
-  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
-  gap: 24px 40px;
-  align-items: center;
-  padding: clamp(24px, 3vw, 36px);
-  background: #f4f6f7;
-  border: 1px solid #dbe9ec;
-  border-radius: 20px;
-}
-
-.next-steps-band .sol-block-title { margin: 0 0 6px; font-size: 1.375rem; }
-
-.next-steps-head p { margin: 0; font-size: 0.9375rem; color: #5a6b79; line-height: 1.5; }
-
-.next-steps-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-}
-
-.next-steps-links li { display: flex; }
-
-.next-steps-links a {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 20px;
-  background: #ffffff;
-  border: 1px solid #dde7ea;
-  border-radius: 14px;
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.next-steps-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-
-.next-steps-label { font-size: 1rem; font-weight: 600; color: #123047; }
-
-.next-steps-desc { font-size: 0.8125rem; color: #5a6b79; line-height: 1.45; }
-
-.next-steps-arrow {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(17, 112, 122, 0.08);
-  color: var(--teal-700);
-  transition: background 0.15s, color 0.15s, transform 0.15s;
-}
-
-.next-steps-links a:hover {
-  border-color: #b9dfe2;
-  box-shadow: 0 10px 24px -16px rgba(18, 48, 71, 0.3);
-}
-
-.next-steps-links a:hover .next-steps-arrow {
-  background: #123047;
-  color: #ffffff;
-  transform: translateX(2px);
-}
-
-.next-steps-links a:focus-visible { outline: 3px solid #168c96; outline-offset: 2px; }
-
-@media (max-width: 900px) {
-  .next-steps-panel { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 640px) {
-  .next-steps-band { padding: 40px 0; }
-  .next-steps-links { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .next-steps-links a,
-  .next-steps-arrow { transition: none; }
-  .next-steps-links a:hover .next-steps-arrow { transform: none; }
-}
 
 @media (max-width: 640px) {
   .sol-step {

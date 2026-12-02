@@ -53,7 +53,7 @@
 }
 
 .guide-cta {
-  margin-top: 40px;
+  margin-top: 0;
   padding: 28px;
   border-radius: var(--radius-md);
   background: #e8f3f5;

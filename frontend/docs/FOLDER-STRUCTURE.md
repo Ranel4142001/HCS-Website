@@ -127,7 +127,7 @@ Pieces several features use. Shared code never depends on a feature, so it can b
 
 | Folder | Holds |
 |---|---|
-| `components/layout/` | The site frame: `Navbar` (top menu) and `NavDropdown` ("Who we help" menu), `Footer`, `AnnouncementBar`, `SearchDialog` (site search), `PageIntro` (the header at the top of inner pages), `NextSteps` (the "Next steps" links), `SectionHeader`, `BackToTop`. |
+| `components/layout/` | The site frame: `Navbar` (top menu) and `NavDropdown` ("Who we help" menu), `Footer`, `AnnouncementBar`, `SearchDialog` (site search), `PageIntro` (the header at the top of inner pages), `SectionHeader`, `BackToTop`. |
 | `components/ui/` | Small reusable pieces: `Button`, `Badge`, `Icon`, `Spinner`, `BrandLogo` (picks the right logo size), `TurnstileWidget` (the human check), `Guilloche` (the certificate-style line patterns and verification seal), `FeatureText`. |
 | `components/forms/` | Form fields: `Input`, `TextArea` and their styles. |
 | `components/seo/` | `JsonLd`: adds the hidden company and FAQ details Google reads. |

@@ -3,7 +3,6 @@ import { HeaderGuilloche } from '@/shared/components/ui/Guilloche';
 import Link from 'next/link';
 import JsonLd from '@/shared/components/seo/JsonLd';
 import Icon from '@/shared/components/ui/Icon';
-import NextSteps from '@/shared/components/layout/NextSteps';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/shared/lib/seo';
 import type { SolutionContent } from '../types';
 import './SolutionPage.css';
@@ -126,7 +125,6 @@ export function SolutionPage({ content }: { content: SolutionContent }) {
           </div>
         </section>
 
-        <NextSteps links={content.related} band />
 
         <section className="sol-cta-banner" style={accent}>
           <div className="container sol-cta-inner">
