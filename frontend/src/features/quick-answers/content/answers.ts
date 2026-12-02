@@ -12,9 +12,7 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'welcome',
     sender: 'ai',
-    text: 'Hi! Pick a topic or type a question about provider credentialing. For anything specific to your practice, a credentialing specialist is one click away.',
-    time: 'Just now',
-    action: SPECIALIST,
+    text: 'Hi! I answer common credentialing questions right away. Tap a topic below or type your question. Want a person instead? Tap “Talk to a specialist” at any time.',
   },
 ];
 

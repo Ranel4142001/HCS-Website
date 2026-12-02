@@ -21,7 +21,6 @@ export interface ChatMessage {
   id: string;
   sender: 'ai' | 'user';
   text: string;
-  time: string;
   action?: ChatAction;
   suggestions?: Suggestion[];
   /** Shown before the suggestion buttons, e.g. "Related:"; omitted when the reply itself asks "Did you mean…?". */

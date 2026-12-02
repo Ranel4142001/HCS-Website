@@ -13,7 +13,7 @@ const MAX_QUESTION_LENGTH = 300;
 
 let messageCount = 0;
 
-/** A chat message stamped with the current time. */
+/** A new chat message with a unique id. */
 function createMessage(
   sender: ChatMessage['sender'],
   text: string,
@@ -24,7 +24,6 @@ function createMessage(
     id: `${sender}-${messageCount}`,
     sender,
     text,
-    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     ...extras,
   };
 }
@@ -117,8 +116,8 @@ export const QuickAnswersWidget: React.FC = () => {
             <div className="ai-header-brand">
               <span className="ai-header-icon" aria-hidden="true"><Icon name="sparkle" /></span>
               <div className="ai-header-text">
-                <strong id="quick-answers-title">Credentialing quick answers</strong>
-                <span>Instant answers, or a specialist when you need one</span>
+                <strong id="quick-answers-title">Quick answers</strong>
+                <span>Instant answers, or talk to a specialist</span>
               </div>
             </div>
             <button type="button" className="ai-dialog-close" onClick={close} aria-label="Close quick answers">
@@ -126,7 +125,7 @@ export const QuickAnswersWidget: React.FC = () => {
             </button>
           </div>
 
-          <div className="ai-messages-body" ref={messagesRef} aria-live="polite">
+          <div className="ai-messages-body" ref={messagesRef} aria-live="polite" hidden={isHandoffOpen}>
             {messages.map((msg) => (
               <div key={msg.id} className={`ai-msg-row ${msg.sender}`}>
                 <div className="ai-msg-bubble">
@@ -151,7 +150,6 @@ export const QuickAnswersWidget: React.FC = () => {
                       ))}
                     </div>
                   )}
-                  <span className="ai-msg-time">{msg.time}</span>
                 </div>
               </div>
             ))}
@@ -171,7 +169,8 @@ export const QuickAnswersWidget: React.FC = () => {
             <HandoffForm questions={userQuestions} onSent={handleHandoffSent} onCancel={() => setIsHandoffOpen(false)} />
           ) : (
             <>
-            <div className="ai-presets" role="group" aria-label="Common topics">
+            <div className="ai-presets" role="group" aria-labelledby="qa-topics-label">
+              <span id="qa-topics-label" className="ai-presets-label">Popular topics</span>
               {PRESET_QUERIES.map((preset) => (
                 <button
                   key={preset.label}
@@ -198,7 +197,7 @@ export const QuickAnswersWidget: React.FC = () => {
                 ref={inputRef}
                 type="text"
                 className="ai-input-field"
-                placeholder="Ask about credentialing…"
+                placeholder="Type your question…"
                 value={input}
                 maxLength={MAX_QUESTION_LENGTH}
                 autoComplete="off"
@@ -208,6 +207,11 @@ export const QuickAnswersWidget: React.FC = () => {
                 <Icon name="arrow" />
               </button>
             </form>
+
+            <button type="button" className="ai-specialist-btn" onClick={() => setIsHandoffOpen(true)}>
+              <Icon name="user" />
+              Prefer a person? <strong>Talk to a specialist</strong>
+            </button>
             </>
           )}
         </div>
