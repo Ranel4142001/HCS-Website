@@ -42,6 +42,11 @@
   padding: clamp(44px, 6vw, 84px) 0;
 }
 
+/* Wide screens: the text sits further right, between the panel edge and the photo */
+@media (min-width: 1280px) {
+  .hero-centered-content { padding-left: clamp(80px, 10vw, 200px); max-width: none; }
+}
+
 .hero-main-headline {
   font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
   font-size: clamp(2.8rem, 6vw, 5.4rem);
