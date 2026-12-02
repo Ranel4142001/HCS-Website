@@ -20,7 +20,7 @@
 /* Full-width navy-to-teal panel with rounded top corners, filling the first screen below the header */
 .hero-panel {
   position: relative;
-  margin-top: clamp(64px, 9vw, 150px);
+  margin-top: clamp(20px, 2vw, 32px);
   border-radius: clamp(36px, 5vw, 80px) clamp(36px, 5vw, 80px) 0 0;
   background: linear-gradient(180deg, #0c2233 0%, var(--teal-900) 30%, var(--teal-600) 100%);
 }
@@ -108,7 +108,7 @@
 }
 
 @media (max-width: 900px) {
-  .hero-panel { margin-top: 32px; }
+  .hero-panel { margin-top: 16px; }
   .hero-panel-inner { grid-template-columns: 1fr; min-height: 0; }
   .hero-centered-content { padding-bottom: 8px; }
   .hero-person { max-width: 260px; margin-top: 0; translate: none; clip-path: none; }
