@@ -187,11 +187,14 @@
     border-top: 1px solid #f4f6f7;
   }
   .mdl-nav__menu--open { display: flex; }
-  .mdl-nav__links { flex-direction: column; align-items: stretch; gap: 4px; }
+  .mdl-nav__links { flex: none; flex-direction: column; align-items: stretch; gap: 4px; }
   .mdl-nav__plain-link { width: 100%; border-radius: 10px; padding: 12px 16px; }
   .mdl-nav__actions {
-    margin: 16px 0 0;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #dde7ea;
     flex-direction: column;
+    align-items: stretch;
     gap: 8px;
   }
   .mdl-nav__signin { width: 100%; text-align: center; border-radius: 10px; padding: 12px; }
@@ -256,9 +259,23 @@
   .mdl-nav__divider {
     display: none;
   }
+  /* In the menu panel, search is a full row with its label, above the quote button */
   .mdl-nav__search-btn {
-    display: none;
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: #2c4356;
   }
+  .mdl-nav__btn-touch { width: 100%; padding: 13px 18px; font-size: 0.9375rem; }
+}
+
+@media (min-width: 1181px) {
+  .mdl-nav__search-label { display: none; }
 }
 
 /* Full menu: always keep a clear gap between the last link and the search / quote buttons */
