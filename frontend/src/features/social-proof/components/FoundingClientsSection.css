@@ -17,6 +17,8 @@
 
 .founding-head {
   max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .founding-head h2 {
@@ -35,6 +37,7 @@
   line-height: 1.6;
   color: var(--ink-soft);
   max-width: 62ch;
+  margin-inline: auto;
 }
 
 .founding-commitments {
