@@ -14,18 +14,22 @@ export const STORY = {
 export const PRINCIPLES = [
   {
     title: 'Own the outcome',
+    icon: 'check-circle',
     text: 'We do not just submit applications. We follow every file until the provider is approved, and tell you where it stands along the way.',
   },
   {
     title: 'Get it right the first time',
+    icon: 'doc-check',
     text: 'Most delays start with an incomplete file. Every application is checked by a specialist before it reaches your committee.',
   },
   {
     title: 'Ask providers once',
+    icon: 'user',
     text: 'Clinicians should spend their time with patients. We collect information once, keep it current and reuse it everywhere it is needed.',
   },
   {
     title: 'Protect your data',
+    icon: 'lock',
     text: 'HIPAA-aligned safeguards, role-based access and an audit trail that cannot be edited or removed. Social Security and bank numbers are encrypted, and only the last four digits are ever shown.',
   },
 ];
