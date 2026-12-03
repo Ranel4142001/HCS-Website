@@ -38,3 +38,6 @@
     box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 18px 36px -16px rgba(18, 48, 71, 0.25);
   }
 }
+
+/* Centred above the cards, like the other section headings on this page */
+.principle-title { text-align: center; }

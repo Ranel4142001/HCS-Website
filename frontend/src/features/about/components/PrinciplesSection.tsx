@@ -7,7 +7,7 @@ export function PrinciplesSection() {
   return (
     <section className="sol-section sol-section--tint">
       <div className="container">
-        <h2 className="sol-block-title">How we work</h2>
+        <h2 className="sol-block-title principle-title">How we work</h2>
         <ul className="sol-steps principle-cards reveal-stagger">
           {PRINCIPLES.map((p) => (
             <li key={p.title} className="sol-step principle-card">
