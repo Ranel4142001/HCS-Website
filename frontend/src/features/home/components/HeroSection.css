@@ -118,17 +118,17 @@
   clip-path: inset(-200px -60px 50px -60px);
 }
 
-/* Phones and tablets: the headline runs across the top; below it the text and button sit on the left
-   and the clinician stands on the right, on the panel's bottom edge */
+/* Phones and tablets: headline, text and button form one block on the left, vertically centred;
+   the clinician stands on the right, on the panel's bottom edge */
 @media (max-width: 900px) {
   .hero-panel { margin-top: 16px; }
   .hero-panel-inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     grid-template-areas:
-      'head   head'
+      'head   person'
       'lead   person'
       'action person';
-    grid-template-rows: auto 1fr 1fr;
+    grid-template-rows: 1fr auto 1fr;
     column-gap: 16px;
     row-gap: 0;
     align-items: stretch;
@@ -138,12 +138,13 @@
   .hero-centered-content { display: contents; }
   .hero-main-headline {
     grid-area: head;
-    padding-top: 44px;
-    margin-bottom: 4px;
-    font-size: clamp(2.1rem, 6.4vw, 3.2rem);
+    align-self: end;
+    padding-top: 40px;
+    margin-bottom: 18px;
+    font-size: clamp(2.3rem, 5.6vw, 3rem);
     text-wrap: balance;
   }
-  .hero-lead-text { grid-area: lead; align-self: end; font-size: 1rem; margin: 0 0 22px; }
+  .hero-lead-text { grid-area: lead; align-self: start; font-size: 1rem; margin: 0 0 22px; }
   .hero-actions-row { grid-area: action; align-self: start; padding-bottom: 32px; }
   .hero-person {
     grid-area: person;
@@ -157,39 +158,12 @@
   }
 }
 
-/* Tablets: the headline joins the text column so the left side reads as one centred block */
-@media (min-width: 641px) and (max-width: 900px) {
-  .hero-panel-inner {
-    grid-template-areas:
-      'head   person'
-      'lead   person'
-      'action person';
-    grid-template-rows: 1fr auto 1fr;
-  }
-  .hero-main-headline { align-self: end; padding-top: 40px; margin-bottom: 18px; font-size: clamp(2.3rem, 5.6vw, 3rem); }
-  .hero-lead-text { align-self: start; }
-}
-
 @media (max-width: 640px) {
-  .hero-main-headline { padding-top: 36px; margin-bottom: 14px; text-wrap: wrap; }
-  .hero-panel-inner { column-gap: 10px; }
-  .hero-actions-row .btn-hcs-get-touch { width: 100%; padding: 14px 16px; font-size: 0.9rem; white-space: nowrap; }
-}
-
-/* Small phones: the text column would be too narrow, so the text runs full width
-   and the button sits beside the clinician */
-@media (max-width: 480px) {
-  .hero-panel-inner {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    grid-template-areas:
-      'head   head'
-      'lead   lead'
-      'action person';
-    grid-template-rows: auto auto 1fr;
-  }
-  .hero-lead-text { margin-bottom: 0; }
-  .hero-actions-row { align-self: center; padding: 0 0 24px; }
-  .hero-person { max-width: 230px; margin-top: 8px; }
+  .hero-panel-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 10px; }
+  .hero-main-headline { padding-top: 32px; margin-bottom: 14px; text-wrap: wrap; }
+  .hero-lead-text { margin-bottom: 20px; }
+  .hero-actions-row { padding-bottom: 28px; }
+  .hero-actions-row .btn-hcs-get-touch { width: 100%; max-width: 240px; padding: 14px 16px; font-size: 0.9rem; white-space: nowrap; }
 }
 
 /* =====================================================
@@ -315,7 +289,7 @@
 @media (max-width: 640px) {
   /* Scale the hero headline with the screen */
   .hero-main-headline {
-    font-size: clamp(2rem, 9vw, 2.6rem);
+    font-size: clamp(1.6rem, 7vw, 2.5rem);
     letter-spacing: -0.022em;
   }
 }
