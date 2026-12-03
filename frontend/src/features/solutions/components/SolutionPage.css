@@ -318,3 +318,9 @@
 @media (min-width: 901px) {
   .sol-split-head--centered { align-self: center; justify-self: center; }
 }
+
+/* Laptops and wider: the problem card matches the height of the card beside it, its text centred inside */
+@media (min-width: 641px) {
+  .sol-body-grid { align-items: stretch; }
+  .sol-desc-col { display: flex; flex-direction: column; justify-content: center; }
+}
