@@ -25,7 +25,7 @@
 /* Stats bar: an even four-column row under the centered hero, separated by thin rules */
 
 .sol-stats-bar {
-  background: #fff;
+  background: linear-gradient(180deg, #ffffff, #f7fbfb);
   border-bottom: 1px solid #dde7ea;
   padding: 32px 0;
 }
@@ -47,6 +47,16 @@
 }
 
 .sol-stat:first-child { border-left: 0; }
+
+/* A short teal bar above each highlight */
+.sol-stat::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--teal-500), var(--cyan-400));
+}
 
 .sol-stat strong {
   font-size: 1.25rem;
@@ -110,7 +120,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #123047;
+  background: linear-gradient(135deg, #123047, var(--teal-600));
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -121,7 +131,11 @@
 /* CTA Banner */
 
 .sol-cta-banner {
-  background: #123047;
+  /* Soft teal glows on the navy, like the portal section on the home page */
+  background:
+    radial-gradient(ellipse 60% 90% at 15% 0%, rgba(22, 140, 150, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 80% at 90% 100%, rgba(112, 197, 201, 0.22), transparent 70%),
+    #123047;
   padding: 72px 0;
   text-align: center;
 }
@@ -150,6 +164,11 @@
 
 .sol-cta-inner .btn-sol-primary:hover { background: #dbe9ec; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sol-cta-inner .btn-sol-primary { transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .sol-cta-inner .btn-sol-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(112, 197, 201, 0.8); }
+}
+
 .sol-cta-inner .btn-sol-primary:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 
 @media (max-width: 900px) {
@@ -171,9 +190,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--sol-color, #123047);
   color: #ffffff;
   font-weight: 700;
@@ -181,7 +200,7 @@
   margin-bottom: 14px;
 }
 
-.sol-section--tint .sol-step-num { background: #123047; }
+.sol-section--tint .sol-step-num { background: linear-gradient(135deg, #123047, var(--teal-600)); box-shadow: 0 6px 14px -6px rgba(18, 48, 71, 0.5); }
 
 .sol-checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 32px; }
 

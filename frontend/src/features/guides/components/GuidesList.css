@@ -83,6 +83,15 @@
   color: var(--teal-700);
 }
 
+.guides-card-more::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform .2s ease;
+}
+
+.guides-card:hover .guides-card-more::after { transform: translateX(4px); }
+
 /* The first guide leads the library across the full width (with seven guides, this also leaves even rows) */
 .guides-list > li:first-child {
   grid-column: 1 / -1;
@@ -114,7 +123,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .guides-card,
-  .guides-card::before {
+  .guides-card::before,
+  .guides-card-more::after {
     transition: none;
   }
 }

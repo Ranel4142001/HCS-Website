@@ -247,14 +247,42 @@ html :is(.btn, .btn-hcs-get-touch, .btn-sol-primary, .btn-sol-ghost, .mdl-nav__b
   gap: 20px;
 }
 
+/* Step cards: teal line on top, soft shadow, a small lift on hover (same family as the About page cards) */
 .sol-step {
+  position: relative;
+  overflow: hidden;
   background: #ffffff;
-  border: 1px solid #dde7ea;
-  border-radius: 14px;
-  padding: 24px;
+  border: 1px solid #e1ebee;
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 1px 2px rgba(18, 48, 71, 0.04), 0 8px 24px -12px rgba(18, 48, 71, 0.12);
 }
 
-.sol-step h3 { font-size: 1.0625rem; font-weight: 500; color: #123047; margin: 0 0 8px; }
+.sol-step::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-900), var(--teal-500), var(--cyan-400));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sol-step { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+}
+
+@media (hover: hover) {
+  .sol-step:hover {
+    transform: translateY(-4px);
+    border-color: #c4dfe3;
+    box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 18px 36px -16px rgba(18, 48, 71, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-step:hover { transform: none; }
+}
+
+.sol-step h3 { font-size: 1.0625rem; font-weight: 600; color: #123047; margin: 0 0 8px; }
 
 .sol-step p { font-size: 0.9375rem; color: #4a5d6c; line-height: 1.6; margin: 0; }
 
@@ -284,12 +312,21 @@ html :is(.btn, .btn-hcs-get-touch, .btn-sol-primary, .btn-sol-ghost, .mdl-nav__b
   border: 1px solid #dde7ea;
   border-radius: 12px;
   padding: 0 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sol-faq details:hover { border-color: #b9dfe2; }
+
+/* The open question is marked with a teal edge so it is easy to find */
+.sol-faq details[open] {
+  border-color: #b9dfe2;
+  box-shadow: inset 3px 0 0 var(--teal-500), 0 8px 20px -14px rgba(18, 48, 71, 0.3);
 }
 
 .sol-faq summary {
   cursor: pointer;
   list-style: none;
-  padding: 18px 28px 18px 0;
+  padding: 18px 40px 18px 0;
   font-weight: 700;
   color: #123047;
   position: relative;
@@ -303,9 +340,21 @@ html :is(.btn, .btn-hcs-get-touch, .btn-sol-primary, .btn-sol-ghost, .mdl-nav__b
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 1.25rem;
-  color: #5a6b79;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--mint-100);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--teal-700);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.sol-faq details[open] summary::after { background: var(--teal-700); color: #ffffff; }
+
+.sol-faq summary:hover { color: var(--teal-700); }
 
 .sol-faq details[open] summary::after { content: '−'; }
 
