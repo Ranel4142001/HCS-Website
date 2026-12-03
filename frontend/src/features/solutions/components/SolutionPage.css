@@ -332,3 +332,8 @@
 
 /* Left-hand section headings stay in a compact block beside their list, even on wide screens */
 .sol-split-head--narrow { max-width: 480px; }
+
+/* Documents section: the heading block sits level with the tiles and closer to them, so there is no empty corner */
+@media (min-width: 901px) {
+  .sol-split-head--centered { align-self: center; justify-self: center; }
+}
