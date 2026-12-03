@@ -267,47 +267,32 @@
 
 .sol-benefits-col .sol-benefits-list li + li { border-top: 1px solid #edf3f4; }
 
-/* ---------- Documents: each one a tile that fills with the brand gradient on hover or tap ---------- */
+/* ---------- Documents: each one a navy-to-teal tile, lifting slightly on hover or tap ---------- */
 .sol-checklist { gap: 12px; }
 
 /* An odd last tile spans the row so nothing is left hanging */
 .sol-checklist li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .sol-checklist li {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   align-items: center;
   padding: 14px 16px;
-  border: 1px solid #e1ebee;
+  border: 1px solid var(--teal-700);
   border-radius: 12px;
-  background: #f7fafb;
-  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.sol-checklist li::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   background: linear-gradient(120deg, var(--teal-900), var(--teal-500));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sol-checklist li:hover,
-.sol-checklist li:active {
   color: #ffffff;
-  border-color: var(--teal-500);
-  box-shadow: 0 12px 24px -14px rgba(18, 48, 71, 0.5);
+  box-shadow: 0 10px 22px -16px rgba(18, 48, 71, 0.55);
 }
 
-.sol-checklist li:hover::before,
-.sol-checklist li:active::before { transform: scaleX(1); }
+.sol-checklist .sol-check { background: var(--cyan-400); color: #0c2233; }
 
-.sol-checklist li:hover .sol-check,
-.sol-checklist li:active .sol-check { background: var(--cyan-400); color: #0c2233; }
+@media (prefers-reduced-motion: no-preference) {
+  .sol-checklist li { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .sol-checklist li:hover,
+  .sol-checklist li:active {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -14px rgba(18, 48, 71, 0.6);
+  }
+}
 
 /* Touch screens only fire hover on elements that look tappable */
 @media (hover: none) {
@@ -319,10 +304,6 @@
   .sol-stat:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 16px 30px -16px rgba(18, 48, 71, 0.3); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sol-checklist li,
-  .sol-checklist li::before { transition: none; }
-}
 
 @media (max-width: 640px) {
   .sol-desc-col,
