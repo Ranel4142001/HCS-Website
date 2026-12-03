@@ -110,11 +110,11 @@ export function SolutionPage({ content }: { content: SolutionContent }) {
         )}
 
         <section className="sol-section sol-section--tint">
-          <div className="container sol-split">
-            <div className="sol-split-head sol-split-head--narrow reveal-stagger">
+          <div className="container">
+            <div className="sol-docs-head reveal-stagger">
               <h2 className="sol-block-title">Frequently asked questions</h2>
             </div>
-            <div className="sol-faq">
+            <div className="sol-faq sol-faq--centered">
               {content.faqs.map((faq) => (
                 <details key={faq.q}>
                   <summary>{faq.q}</summary>
