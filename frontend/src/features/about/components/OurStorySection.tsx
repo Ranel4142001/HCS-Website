@@ -11,9 +11,15 @@ export function OurStorySection() {
           <h2 className="sol-block-title">{STORY.title}</h2>
           <p className="story-mission">{STORY.mission}</p>
         </div>
-        <div>
-          {STORY.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)} className="sol-desc-text">{p}</p>
+        {/* The last paragraph is our answer to the problem, so it gets the highlighted box */}
+        <div className="story-card">
+          {STORY.paragraphs.map((p, i) => (
+            <p
+              key={p.slice(0, 24)}
+              className={`sol-desc-text${i === STORY.paragraphs.length - 1 ? ' story-answer' : ''}`}
+            >
+              {p}
+            </p>
           ))}
         </div>
       </div>

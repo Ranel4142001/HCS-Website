@@ -18,3 +18,42 @@
   letter-spacing: -0.01em;
   color: #123047;
 }
+
+/* The story: a white card with the brand line on top; the closing paragraph sits in a mint box */
+.story-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border: 1px solid #e1ebee;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(18, 48, 71, 0.04), 0 16px 36px -20px rgba(18, 48, 71, 0.25);
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-900), var(--teal-500), var(--cyan-400));
+}
+
+.story-card .sol-desc-text + .sol-desc-text:not(.story-answer) {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #edf3f4;
+}
+
+.story-card .story-answer {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-left: 4px solid var(--teal-500);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(150deg, #eef7f8 0%, #f7fbfb 100%);
+  color: #123047;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .story-card { padding: 24px 20px; }
+}
