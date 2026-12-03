@@ -95,8 +95,8 @@ export function SolutionPage({ content }: { content: SolutionContent }) {
 
         {content.checklist && (
           <section className="sol-section">
-            <div className="container sol-split">
-              <div className="sol-split-head sol-split-head--narrow sol-split-head--centered reveal-stagger">
+            <div className="container sol-docs">
+              <div className="sol-docs-head reveal-stagger">
                 <h2 className="sol-block-title">{content.checklist.title}</h2>
                 <p className="sol-desc-text">{content.checklist.intro}</p>
               </div>

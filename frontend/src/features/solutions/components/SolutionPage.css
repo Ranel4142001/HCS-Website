@@ -270,8 +270,6 @@
 /* ---------- Documents: each one a navy-to-teal tile, lifting slightly on hover or tap ---------- */
 .sol-checklist { gap: 12px; }
 
-/* An odd last tile spans the row so nothing is left hanging */
-.sol-checklist li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .sol-checklist li {
   align-items: center;
@@ -314,11 +312,6 @@
 /* Left-hand section headings stay in a compact block beside their list, even on wide screens */
 .sol-split-head--narrow { max-width: 480px; }
 
-/* Documents section: the heading block sits level with the tiles and closer to them, so there is no empty corner */
-@media (min-width: 901px) {
-  .sol-split-head--centered { align-self: center; justify-self: center; }
-}
-
 /* Laptops and wider: the problem card matches the height of the card beside it, its text centred inside */
 @media (min-width: 641px) {
   .sol-body-grid { align-items: stretch; }
@@ -327,3 +320,23 @@
 
 /* The steps heading sits centred above its four cards */
 .sol-block-title--center { text-align: center; text-wrap: balance; }
+
+/* Documents section: heading centred on top, tiles below in centred rows (e.g. 4 then 3) */
+.sol-docs-head { max-width: 640px; margin: 0 auto 32px; text-align: center; }
+
+.sol-docs-head .sol-block-title { margin-bottom: 12px; text-wrap: balance; }
+
+.sol-docs .sol-checklist {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.sol-docs .sol-checklist li { flex: 0 1 270px; }
+
+@media (max-width: 640px) {
+  .sol-docs .sol-checklist li { flex-basis: 100%; }
+}
