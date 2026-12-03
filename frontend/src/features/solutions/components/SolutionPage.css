@@ -329,3 +329,6 @@
   .sol-benefits-col { padding: 24px 20px; }
   .sol-desc-col { padding-left: 24px; }
 }
+
+/* Left-hand section headings stay in a compact block beside their list, even on wide screens */
+.sol-split-head--narrow { max-width: 480px; }

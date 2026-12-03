@@ -96,7 +96,7 @@ export function SolutionPage({ content }: { content: SolutionContent }) {
         {content.checklist && (
           <section className="sol-section">
             <div className="container sol-split">
-              <div className="sol-split-head reveal-stagger">
+              <div className="sol-split-head sol-split-head--narrow reveal-stagger">
                 <h2 className="sol-block-title">{content.checklist.title}</h2>
                 <p className="sol-desc-text">{content.checklist.intro}</p>
               </div>
@@ -111,7 +111,7 @@ export function SolutionPage({ content }: { content: SolutionContent }) {
 
         <section className="sol-section sol-section--tint">
           <div className="container sol-split">
-            <div className="sol-split-head reveal-stagger">
+            <div className="sol-split-head sol-split-head--narrow reveal-stagger">
               <h2 className="sol-block-title">Frequently asked questions</h2>
             </div>
             <div className="sol-faq">
