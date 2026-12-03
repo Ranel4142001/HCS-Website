@@ -1,47 +1,122 @@
 'use client';
 
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import './CookieNotice.css';
 
-// The site sets no cookies, so this is a notice, not a consent form: it says so plainly and is closed with "Got it".
-// If tracking tools are ever added, this becomes an Accept/Decline banner and the Privacy Policy is updated with it.
-const SEEN_KEY = 'hcs_cookie_notice_seen';
+/*
+ * Cookie banner with Preferences / Decline / Accept. The site sets no cookies today, so the wording says so and the
+ * choice only governs optional cookies we might add later: anything like that must check readCookieChoice() first
+ * and run only when it returns 'accepted' (and the Privacy Policy must be updated with it).
+ */
+const CHOICE_KEY = 'hcs_cookie_choice';
+const CHOICE_EVENT = 'hcs:cookie-choice';
+const OPEN_EVENT = 'hcs:cookie-settings';
 
-function wasSeen() {
+type Choice = 'accepted' | 'declined';
+
+export function readCookieChoice(): Choice | null {
   try {
-    return Boolean(localStorage.getItem(SEEN_KEY));
+    const value = localStorage.getItem(CHOICE_KEY);
+    return value === 'accepted' || value === 'declined' ? value : null;
   } catch {
-    return false; // Storage unavailable (private mode, blocked): show the notice.
+    return null; // Storage unavailable (private mode, blocked): treat as no choice yet.
   }
 }
 
-const subscribeToNothing = () => () => {};
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHOICE_EVENT, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(CHOICE_EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+/** "Cookie settings" link for the footer: reopens the banner with the preferences shown. */
+export const CookieSettingsButton: React.FC<{ className?: string }> = ({ className }) => (
+  <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+    Cookie settings
+  </button>
+);
 
 export const CookieNotice: React.FC = () => {
-  // Hidden in the server render (snapshot true) and shown after load only to visitors who haven't closed it.
+  // Hidden in the server render (a stand-in choice) and shown after load only to visitors who haven't chosen yet.
   // It floats over the page, so appearing late moves nothing.
-  const seenEarlier = useSyncExternalStore(subscribeToNothing, wasSeen, () => true);
-  const [closedNow, setClosedNow] = useState(false);
+  const saved = useSyncExternalStore(subscribe, readCookieChoice, (): Choice => 'declined');
+  const [reopened, setReopened] = useState(false);
+  const [showPrefs, setShowPrefs] = useState(false);
+  const [optionalOn, setOptionalOn] = useState(false);
 
-  if (seenEarlier || closedNow) return null;
+  useEffect(() => {
+    const open = () => {
+      setOptionalOn(readCookieChoice() === 'accepted');
+      setShowPrefs(true);
+      setReopened(true);
+    };
+    window.addEventListener(OPEN_EVENT, open);
+    return () => window.removeEventListener(OPEN_EVENT, open);
+  }, []);
 
-  const close = () => {
-    setClosedNow(true);
+  if (saved !== null && !reopened) return null;
+
+  const save = (choice: Choice) => {
     try {
-      localStorage.setItem(SEEN_KEY, '1');
+      localStorage.setItem(CHOICE_KEY, choice);
     } catch {}
+    window.dispatchEvent(new Event(CHOICE_EVENT));
+    setReopened(false);
+    setShowPrefs(false);
   };
 
   return (
-    <div className="cookie-notice" role="region" aria-label="Cookie notice">
-      <p>
-        <strong>We don&rsquo;t use cookies to track you.</strong> We only count visits anonymously, and we don&rsquo;t
-        run ads or share your data. Read our <Link href="/privacy">Privacy Policy</Link>.
-      </p>
-      <button type="button" className="cookie-notice-btn" onClick={close}>
-        Got it
-      </button>
+    <div className="cookie-banner" role="region" aria-label="Cookie preferences">
+      <div className="cookie-inner">
+        <p className="cookie-text">
+          We don&rsquo;t use tracking or advertising cookies. If we ever add optional cookies, for example to understand
+          how the site is used, they will only run with your consent. By clicking &ldquo;Accept,&rdquo; you allow
+          optional cookies as described in our <Link href="/privacy#collected-automatically">Privacy Policy</Link>. You
+          can change your choice at any time by clicking &ldquo;Preferences&rdquo; or &ldquo;Cookie settings&rdquo; at
+          the bottom of any page.
+        </p>
+
+        {showPrefs && (
+          <div className="cookie-prefs">
+            <label className="cookie-pref">
+              <input type="checkbox" checked disabled />
+              <span>
+                <strong>Necessary</strong>
+                Always on. We don&rsquo;t use any today: the website works without them.
+              </span>
+            </label>
+            <label className="cookie-pref">
+              <input type="checkbox" checked={optionalOn} onChange={(e) => setOptionalOn(e.target.checked)} />
+              <span>
+                <strong>Analytics and marketing</strong>
+                Off unless you allow them. We don&rsquo;t use any today.
+              </span>
+            </label>
+          </div>
+        )}
+
+        <div className="cookie-actions">
+          {showPrefs ? (
+            <button type="button" className="cookie-btn cookie-btn--outline" onClick={() => save(optionalOn ? 'accepted' : 'declined')}>
+              Save preferences
+            </button>
+          ) : (
+            <button type="button" className="cookie-btn cookie-btn--outline" onClick={() => setShowPrefs(true)}>
+              Preferences
+            </button>
+          )}
+          <button type="button" className="cookie-btn cookie-btn--solid" onClick={() => save('declined')}>
+            Decline
+          </button>
+          <button type="button" className="cookie-btn cookie-btn--solid" onClick={() => save('accepted')}>
+            Accept
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

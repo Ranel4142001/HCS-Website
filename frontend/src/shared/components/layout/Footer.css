@@ -159,6 +159,14 @@
   color: #ffffff;
 }
 
+/* "Cookie settings" is a button (it opens the cookie banner) styled like the links beside it */
+.legal-link--button {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
 .footer-trademark-note {
   font-size: 0.72rem;
   color: rgba(255, 255, 255, 0.6);

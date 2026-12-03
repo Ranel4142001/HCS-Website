@@ -3,6 +3,7 @@ import Link from 'next/link';
 import BrandLogo from '@/shared/components/ui/BrandLogo';
 import Icon from '@/shared/components/ui/Icon';
 import { FOOTER_COLUMNS, LEGAL_LINKS } from '@/shared/config/navigation';
+import { CookieSettingsButton } from './CookieNotice';
 import './Footer.css';
 
 export const Footer: React.FC = () => {
@@ -54,6 +55,8 @@ export const Footer: React.FC = () => {
                 <Link href={link.href} className="legal-link">{link.label}</Link>
               </React.Fragment>
             ))}
+            <span className="legal-sep">&bull;</span>
+            <CookieSettingsButton className="legal-link legal-link--button" />
           </div>
 
           <div className="footer-trademark-note">

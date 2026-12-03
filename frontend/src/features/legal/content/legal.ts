@@ -40,7 +40,7 @@ export const PRIVACY_POLICY: LegalDoc = {
       paragraphs: [
         'Like every website, our servers receive your IP address and basic browser details when you visit. We use your IP address only to protect the contact form from spam and abuse: we keep a one-way, scrambled code made from it with your request, so we can limit how many requests come from one network without storing the address itself.',
         'To understand how the site is used, we count visits with Vercel Web Analytics, which reports totals such as page views and the countries and devices visitors use. It does not use cookies or identify individual visitors.',
-        'We do not use advertising cookies or tracking pixels, and we do not run analytics that follow you across other websites. If you close the announcement banner, your browser remembers that choice until you close the tab. When you click "Got it" on our cookie notice, your browser saves that on your device so the notice does not show again; this is not a cookie and is never sent to us.',
+        'We do not use advertising cookies or tracking pixels, and we do not run analytics that follow you across other websites. If you close the announcement banner, your browser remembers that choice until you close the tab. Our cookie banner lets you accept or decline optional cookies. We do not use any optional cookies today; if we add any, they will only run if you accept, and we will update this policy first. Your choice is saved in your browser on your device, not in a cookie, and is never sent to us. You can change it at any time with "Cookie settings" at the bottom of any page.',
       ],
     },
     {
