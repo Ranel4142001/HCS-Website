@@ -13,8 +13,12 @@ export const FoundingClientsSection: React.FC = () => {
         </header>
 
         <ul className="founding-commitments reveal-stagger">
-          {COMMITMENTS.map((c) => (
+          {COMMITMENTS.map((c, i) => (
             <li key={c.title}>
+              <div className="founding-card-top">
+                <span className="founding-card-icon"><Icon name={c.icon} /></span>
+                <span className="founding-card-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </li>
