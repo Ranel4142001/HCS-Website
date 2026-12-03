@@ -209,3 +209,123 @@
 .sol-body-grid > * {
   min-width: 0;
 }
+
+/* ---------- Highlights: each one a small card with the teal line on top ---------- */
+.sol-stats-inner { gap: 16px; }
+
+.sol-stat,
+.sol-stat:first-child {
+  padding: 22px 18px 20px;
+  border: 1px solid #e1ebee;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(18, 48, 71, 0.04), 0 10px 24px -16px rgba(18, 48, 71, 0.22);
+}
+
+/* ---------- The problem: a soft mint panel with a teal edge ---------- */
+.sol-desc-col {
+  position: relative;
+  padding: 32px 32px 32px 36px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #eef7f8 0%, #f7fbfb 100%);
+  border: 1px solid #d9ecee;
+}
+
+.sol-desc-col::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24px;
+  bottom: 24px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--teal-900), var(--teal-500));
+}
+
+/* ---------- What you get: a white card, items separated by thin rules ---------- */
+.sol-benefits-col {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border: 1px solid #e1ebee;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(18, 48, 71, 0.04), 0 16px 36px -20px rgba(18, 48, 71, 0.25);
+}
+
+.sol-benefits-col::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-900), var(--teal-500), var(--cyan-400));
+}
+
+.sol-benefits-col .sol-benefits-list { gap: 0; }
+
+.sol-benefits-col .sol-benefits-list li { padding: 11px 0; }
+
+.sol-benefits-col .sol-benefits-list li + li { border-top: 1px solid #edf3f4; }
+
+/* ---------- Documents: each one a tile that fills with the brand gradient on hover or tap ---------- */
+.sol-checklist { gap: 12px; }
+
+/* An odd last tile spans the row so nothing is left hanging */
+.sol-checklist li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.sol-checklist li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid #e1ebee;
+  border-radius: 12px;
+  background: #f7fafb;
+  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sol-checklist li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--teal-900), var(--teal-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sol-checklist li:hover,
+.sol-checklist li:active {
+  color: #ffffff;
+  border-color: var(--teal-500);
+  box-shadow: 0 12px 24px -14px rgba(18, 48, 71, 0.5);
+}
+
+.sol-checklist li:hover::before,
+.sol-checklist li:active::before { transform: scaleX(1); }
+
+.sol-checklist li:hover .sol-check,
+.sol-checklist li:active .sol-check { background: var(--cyan-400); color: #0c2233; }
+
+/* Touch screens only fire hover on elements that look tappable */
+@media (hover: none) {
+  .sol-checklist li { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sol-stat { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .sol-stat:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 16px 30px -16px rgba(18, 48, 71, 0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-checklist li,
+  .sol-checklist li::before { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .sol-desc-col,
+  .sol-benefits-col { padding: 24px 20px; }
+  .sol-desc-col { padding-left: 24px; }
+}
