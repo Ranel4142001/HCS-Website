@@ -158,9 +158,18 @@
   }
 }
 
+/* Phones: the headline runs across the full width; text and button on the left, clinician on the right */
 @media (max-width: 640px) {
-  .hero-panel-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 10px; }
-  .hero-main-headline { padding-top: 32px; margin-bottom: 14px; text-wrap: wrap; }
+  .hero-panel-inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      'head   head'
+      'lead   person'
+      'action person';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 10px;
+  }
+  .hero-main-headline { padding-top: 32px; margin-bottom: 16px; text-wrap: wrap; }
   .hero-lead-text { margin-bottom: 20px; }
   .hero-actions-row { padding-bottom: 28px; }
   .hero-actions-row .btn-hcs-get-touch { width: 100%; max-width: 240px; padding: 14px 16px; font-size: 0.9rem; white-space: nowrap; }
@@ -289,7 +298,7 @@
 @media (max-width: 640px) {
   /* Scale the hero headline with the screen */
   .hero-main-headline {
-    font-size: clamp(1.6rem, 7vw, 2.5rem);
+    font-size: clamp(1.75rem, 8.2vw, 2.6rem);
     letter-spacing: -0.022em;
   }
 }
