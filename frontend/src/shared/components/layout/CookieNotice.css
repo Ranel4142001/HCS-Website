@@ -1,0 +1,77 @@
+/* Cookie notice: a small card centred at the bottom of the screen, clear of the back-to-top and Quick answers buttons */
+.cookie-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(620px, calc(100vw - 32px));
+  padding: 16px 18px 16px 22px;
+  translate: -50% 0;
+  border: 1px solid rgba(112, 197, 201, 0.35);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 70% 120% at 100% 0%, rgba(112, 197, 201, 0.22), transparent 70%),
+    #0c2233;
+  color: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 18px 40px -16px rgba(12, 34, 51, 0.6);
+}
+
+.cookie-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookie-notice strong { color: #ffffff; font-weight: 600; }
+
+.cookie-notice a {
+  color: var(--cyan-400);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-notice-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cyan-400);
+  color: #0c2233;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-notice-btn:hover { background: var(--cyan-300); }
+
+.cookie-notice-btn:focus-visible,
+.cookie-notice a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-notice { animation: cookie-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s backwards; }
+}
+
+@keyframes cookie-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Phones: full width at the bottom, text above the button */
+@media (max-width: 560px) {
+  .cookie-notice {
+    bottom: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+  .cookie-notice-btn { width: 100%; }
+}
