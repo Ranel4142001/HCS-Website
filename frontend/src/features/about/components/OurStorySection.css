@@ -57,3 +57,8 @@
 @media (max-width: 640px) {
   .story-card { padding: 24px 20px; }
 }
+
+/* Laptops and wider: the heading block sits level with the story card and closer to it */
+@media (min-width: 901px) {
+  .story-head { align-self: center; justify-self: center; max-width: 480px; }
+}
