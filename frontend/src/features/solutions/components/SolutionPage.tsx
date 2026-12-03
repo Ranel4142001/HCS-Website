@@ -80,7 +80,7 @@ export function SolutionPage({ content }: { content: SolutionContent }) {
 
         <section className="sol-section sol-section--tint">
           <div className="container">
-            <h2 className="sol-block-title">{content.process.title}</h2>
+            <h2 className="sol-block-title sol-block-title--center">{content.process.title}</h2>
             <ol className="sol-steps reveal-stagger">
               {content.process.steps.map((step, i) => (
                 <li key={step.title} className="sol-step">

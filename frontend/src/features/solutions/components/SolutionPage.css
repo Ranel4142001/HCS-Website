@@ -324,3 +324,6 @@
   .sol-body-grid { align-items: stretch; }
   .sol-desc-col { display: flex; flex-direction: column; justify-content: center; }
 }
+
+/* The steps heading sits centred above its four cards */
+.sol-block-title--center { text-align: center; text-wrap: balance; }
