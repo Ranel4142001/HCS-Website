@@ -4,6 +4,7 @@ import Link from 'next/link';
 import JsonLd from '@/shared/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/shared/lib/seo';
 import type { LegalDoc, LegalSection } from '../types';
+import LegalToc from './LegalToc';
 import './LegalPage.css';
 
 /** Links shown after particular sections, keyed by "<page>#<section id>": each points at the related text on the other page. */
@@ -45,7 +46,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       <main>
         <section className="sol-hero">
           <HeaderGuilloche />
-          <div className="container sol-hero-inner">
+          <div className="container sol-hero-inner legal-hero-inner">
             <nav aria-label="Breadcrumb" className="sol-breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true">›</span>
@@ -61,14 +62,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
 
         <article className="sol-section">
           <div className="container sol-narrow legal-layout">
-            <nav className="legal-toc" aria-label="On this page">
-              <p className="legal-toc-title">On this page</p>
-              <ol>
-                {doc.sections.map((s) => (
-                  <li key={s.id}><a href={`#${s.id}`}>{s.heading}</a></li>
-                ))}
-              </ol>
-            </nav>
+            <LegalToc sections={doc.sections.map(({ id, heading }) => ({ id, heading }))} />
 
             <div className="legal-body">
               {doc.sections.map((section) => (

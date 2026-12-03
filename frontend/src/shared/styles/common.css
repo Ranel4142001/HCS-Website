@@ -384,3 +384,18 @@ button.btn-sol-ghost {
   height: 28px;
   color: var(--teal-800);
 }
+
+/* Touch screens: small text links get a taller tap area (WCAG 2.5.8 asks for at least 24px; we give 32px) */
+@media (pointer: coarse) {
+  .footer-col a,
+  .footer-links a,
+  .legal-toc a,
+  .wf-card-link,
+  .faq-link,
+  .sol-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  .footer-col ul { gap: 4px; }
+}
