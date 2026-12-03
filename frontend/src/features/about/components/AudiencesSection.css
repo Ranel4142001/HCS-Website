@@ -1,7 +1,10 @@
 .audience-head {
   max-width: 640px;
-  margin-bottom: 36px;
+  margin: 0 auto 36px;
+  text-align: center;
 }
+
+.audience-head .sol-desc-text { text-wrap: balance; }
 
 .audience-head .sol-block-title { margin-bottom: 12px; }
 
