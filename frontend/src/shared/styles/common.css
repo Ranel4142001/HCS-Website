@@ -238,13 +238,33 @@ html :is(.btn, .btn-hcs-get-touch, .btn-sol-primary, .btn-sol-ghost, .mdl-nav__b
   margin: 0 0 28px;
 }
 
+/* Step cards in even rows: 4 across on laptops, 2 x 2 on tablets, 1 per row on phones.
+   Five steps sit 3 + 2 (centred), or 5 across on wide screens. */
 .sol-steps {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+}
+
+.sol-steps > li { flex: 0 1 calc((100% - 60px) / 4); }
+
+.sol-steps:has(> li:nth-child(5)) > li { flex-basis: calc((100% - 40px) / 3); }
+
+@media (min-width: 1200px) {
+  .sol-steps:has(> li:nth-child(5)) > li { flex-basis: calc((100% - 80px) / 5); }
+}
+
+@media (max-width: 1023px) {
+  .sol-steps > li { flex-basis: calc((100% - 20px) / 2); }
+}
+
+@media (max-width: 640px) {
+  .sol-steps > li,
+  .sol-steps:has(> li:nth-child(5)) > li { flex-basis: 100%; }
 }
 
 /* Step cards: teal line on top, soft shadow, a small lift on hover (same family as the About page cards) */

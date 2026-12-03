@@ -32,7 +32,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  /* Three across, or one per row: never two plus a lone card */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -169,4 +170,8 @@
   .workflows-head { margin-bottom: 36px; }
   .wf-cards { gap: 16px; }
   .wf-card { padding: 22px 20px; }
+}
+
+@media (max-width: 900px) {
+  .wf-cards { grid-template-columns: minmax(0, 1fr); }
 }
