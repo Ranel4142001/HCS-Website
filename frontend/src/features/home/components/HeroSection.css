@@ -118,11 +118,23 @@
   clip-path: inset(-200px -60px 50px -60px);
 }
 
+/* Tablets: keep the desktop layout (text left, clinician right), just smaller */
 @media (max-width: 900px) {
   .hero-panel { margin-top: 16px; }
-  .hero-panel-inner { grid-template-columns: 1fr; min-height: 0; }
-  .hero-centered-content { padding-bottom: 8px; }
-  .hero-person { max-width: 260px; margin-top: 0; translate: none; clip-path: none; }
+  .hero-panel-inner { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 8px; min-height: 0; }
+  .hero-centered-content { padding: 48px 0; }
+  .hero-main-headline { font-size: clamp(2.3rem, 6vw, 3rem); text-wrap: balance; }
+  .hero-lead-text { font-size: 1.05rem; margin-bottom: 28px; }
+  .hero-person { max-width: 320px; margin-top: 24px; translate: none; clip-path: none; }
+}
+
+/* Phones: one centred column, the clinician below the button standing on the panel edge */
+@media (max-width: 640px) {
+  .hero-panel-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-centered-content { align-items: center; text-align: center; padding: 40px 0 12px; }
+  .hero-lead-text { max-width: 34ch; margin-inline: auto; }
+  .hero-actions-row { width: 100%; justify-content: center; }
+  .hero-person { max-width: min(300px, 80%); margin-top: 12px; }
 }
 
 /* =====================================================
@@ -246,7 +258,7 @@
 ===================================================== */
 
 @media (max-width: 640px) {
-  .hero-actions-row { flex-direction: column; align-items: stretch; }
+  .hero-actions-row .btn-hcs-get-touch { width: 100%; max-width: 320px; }
 }
 
 @media (max-width: 640px) {
@@ -254,6 +266,7 @@
   .hero-main-headline {
     font-size: clamp(2.1rem, 9.5vw, 3rem);
     letter-spacing: -0.022em;
+    text-wrap: wrap;
   }
 }
 

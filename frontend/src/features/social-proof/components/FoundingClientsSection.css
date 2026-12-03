@@ -45,8 +45,13 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  /* Three across, or one per row: never two plus an orphan */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .founding-commitments { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Cards: teal gradient line on top, an icon tile with a faint number, and a soft lift on hover */
@@ -102,7 +107,8 @@
   .founding-card-num { transition: color 0.25s ease; }
 }
 
-@media (hover: hover) {
+/* Works with a mouse, and with a tap on phones and tablets */
+@media all {
   .founding-commitments li:hover {
     transform: translateY(-4px);
     border-color: #c4dfe3;
@@ -190,8 +196,8 @@
   color: var(--teal-600);
 }
 
-/* Hover (mouse only): the tile fills left to right with the navy-to-teal gradient, the text turns white, the check pops */
-@media (hover: hover) and (min-width: 641px) {
+/* Hover or tap: the tile fills left to right with the navy-to-teal gradient, the text turns white, the check pops */
+@media all {
   .founding-sources li {
     position: relative;
     isolation: isolate;
@@ -210,14 +216,23 @@
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .founding-sources svg { transition: color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .founding-sources li:hover {
+  .founding-sources li:hover,
+  .founding-sources li:active {
     color: #ffffff;
     border-color: var(--teal-500);
     transform: translateY(-2px);
     box-shadow: 0 12px 24px -12px rgba(18, 48, 71, 0.45);
   }
-  .founding-sources li:hover::before { transform: scaleX(1); }
-  .founding-sources li:hover svg { color: var(--cyan-400); transform: scale(1.2) rotate(-8deg); }
+  .founding-sources li:hover::before,
+  .founding-sources li:active::before { transform: scaleX(1); }
+  .founding-sources li:hover svg,
+  .founding-sources li:active svg { color: var(--cyan-400); transform: scale(1.2) rotate(-8deg); }
+}
+
+/* Touch screens only fire hover on elements that look tappable */
+@media (hover: none) {
+  .founding-sources li,
+  .founding-commitments li { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -255,14 +270,20 @@
   .founding-footer { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Small tablets: two tiles per row; the last tile spans the row so nothing is left hanging */
+@media (max-width: 900px) {
+  .founding-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .founding-sources li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 @media (max-width: 640px) {
   .founding { padding: 64px 0; }
   .founding-inner { gap: 36px; }
   .founding-footer { padding: 22px 20px; gap: 22px; }
   .founding-commitments { gap: 16px; }
   .founding-commitments li { padding: 22px 20px 24px; }
-  /* Phones: a light checklist instead of nine stacked boxes */
-  .founding-sources { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
-  .founding-sources li { min-height: 0; padding: 0; border: 0; background: none; font-size: 0.95rem; }
+  /* Phones: the same tiles as desktop, one per row */
+  .founding-sources { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; }
+  .founding-sources li { min-height: 48px; font-size: 0.95rem; }
   .founding-cta { display: flex; justify-content: center; }
 }
