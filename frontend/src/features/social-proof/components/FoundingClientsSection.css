@@ -108,18 +108,18 @@
 }
 
 /* Works with a mouse, and with a tap on phones and tablets */
-@media all {
-  .founding-commitments li:hover {
-    transform: translateY(-4px);
-    border-color: #c4dfe3;
-    box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 18px 36px -16px rgba(18, 48, 71, 0.25);
-  }
-  .founding-commitments li:hover .founding-card-icon {
-    background: linear-gradient(135deg, var(--teal-900), var(--teal-500));
-    color: #ffffff;
-  }
-  .founding-commitments li:hover .founding-card-num { color: var(--cyan-400); }
+.founding-commitments li:hover {
+  transform: translateY(-4px);
+  border-color: #c4dfe3;
+  box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 18px 36px -16px rgba(18, 48, 71, 0.25);
 }
+
+.founding-commitments li:hover .founding-card-icon {
+  background: linear-gradient(135deg, var(--teal-900), var(--teal-500));
+  color: #ffffff;
+}
+
+.founding-commitments li:hover .founding-card-num { color: var(--cyan-400); }
 
 @media (prefers-reduced-motion: reduce) {
   .founding-commitments li:hover { transform: none; }

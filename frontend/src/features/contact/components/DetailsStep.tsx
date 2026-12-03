@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { UseFormReturn, useWatch } from 'react-hook-form';
 import { PROVIDER_COUNTS, type ContactFormValues } from '@/shared/lib/contact/contact.schema';
-import { PRACTICE_TYPES, type PracticeType } from '@/shared/lib/contact/practice-types';
 import Input from '@/shared/components/forms/Input';
 import TextArea from '@/shared/components/forms/TextArea';
 import SmsConsent from '@/shared/components/forms/SmsConsent';
@@ -13,7 +12,7 @@ import './DetailsStep.css';
 export interface DetailsStepProps {
   form: UseFormReturn<ContactFormValues>;
   /** Back to the practice-type step. Without it (single-step form on /contact), practice type is a dropdown here. */
-  onBack?: () => void;
+  onBack: () => void;
   isLoading: boolean;
   isSuccess: boolean;
   isShaking: boolean;
@@ -44,22 +43,11 @@ export const DetailsStep: React.FC<DetailsStepProps> = ({
 
   return (
     <div className="form-step" id="stepDetails">
-      {onBack ? (
-        <div className="form-card-head-back">
-          <button type="button" className="step-back" onClick={onBack}>
-            <Icon name="arrow" /> Back to Role Selection
-          </button>
-        </div>
-      ) : (
-        <div className="field field-select">
-          <select id="fRole" {...register('role')}>
-            {(Object.keys(PRACTICE_TYPES) as PracticeType[]).map((value) => (
-              <option key={value} value={value}>{PRACTICE_TYPES[value]}</option>
-            ))}
-          </select>
-          <label htmlFor="fRole">Practice type *</label>
-        </div>
-      )}
+      <div className="form-card-head-back">
+        <button type="button" className="step-back" onClick={onBack}>
+          <Icon name="arrow" /> Back to Role Selection
+        </button>
+      </div>
 
       <div className="field-row">
         <Input
