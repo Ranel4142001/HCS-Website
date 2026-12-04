@@ -31,14 +31,26 @@
   gap: 12px;
 }
 
+/* Side cards: same family as the founding commitment cards (teal line on top, white card, lift on hover or tap) */
 .est-side-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
+  padding: 20px 16px 16px;
+  border: 1px solid #e1ebee;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(18, 48, 71, 0.04), 0 8px 24px -12px rgba(18, 48, 71, 0.12);
+}
+
+.est-side-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-900), var(--teal-500), var(--cyan-400));
 }
 
 .est-side-card .fc-icon {
@@ -51,6 +63,27 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .est-side-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .est-side-card .fc-icon { transition: background 0.25s ease, color 0.25s ease; }
+  .est-side-card:hover { transform: translateY(-3px); }
+}
+
+.est-side-card:hover {
+  border-color: #c4dfe3;
+  box-shadow: 0 2px 4px rgba(18, 48, 71, 0.05), 0 18px 36px -16px rgba(18, 48, 71, 0.25);
+}
+
+.est-side-card:hover .fc-icon {
+  background: linear-gradient(135deg, var(--teal-900), var(--teal-500));
+  color: #ffffff;
+}
+
+/* Touch screens only fire hover on elements that look tappable */
+@media (hover: none) {
+  .est-side-card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 
 .est-side-card .fc-icon svg {
