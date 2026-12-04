@@ -87,11 +87,9 @@ export const CookieNotice: React.FC = () => {
     <div ref={bannerRef} tabIndex={-1} className="cookie-banner" role="region" aria-label="Cookie preferences">
       <div className="cookie-inner">
         <p className="cookie-text">
-          We don&rsquo;t use tracking or advertising cookies. If we ever add optional cookies, for example to understand
-          how the site is used, they will only run with your consent. By clicking &ldquo;Accept,&rdquo; you allow
-          optional cookies as described in our <Link href="/privacy#collected-automatically">Privacy Policy</Link>. You
-          can change your choice at any time by clicking &ldquo;Preferences&rdquo; or &ldquo;Cookie settings&rdquo; at
-          the bottom of any page.
+          We don&rsquo;t use tracking or advertising cookies. If we ever add optional cookies, they&rsquo;ll only run if
+          you click &ldquo;Accept&rdquo; (see our <Link href="/privacy#collected-automatically">Privacy Policy</Link>).
+          You can change your choice anytime in &ldquo;Cookie settings&rdquo; at the bottom of the page.
         </p>
 
         {showPrefs && (
