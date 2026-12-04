@@ -8,6 +8,10 @@
   box-shadow: 0 -12px 32px -16px rgba(12, 34, 51, 0.35);
 }
 
+.cookie-banner:focus { outline: none; }
+
+.cookie-banner:focus-visible { outline: 3px solid var(--teal-500); outline-offset: -3px; }
+
 .cookie-inner {
   max-width: var(--container);
   max-height: 80vh;
@@ -61,6 +65,14 @@
   accent-color: var(--teal-700);
 }
 
+.cookie-gpc {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #2c4356;
+}
+
 .cookie-actions {
   display: flex;
   flex-wrap: wrap;
@@ -111,11 +123,13 @@
   from { transform: translateY(100%); }
 }
 
-/* Phones: buttons stacked full width, preference boxes one per row */
+/* Phones: compact so the page stays visible. Decline and Accept side by side at the same size,
+   Preferences full width below them */
 @media (max-width: 640px) {
-  .cookie-inner { padding: 18px 16px; }
-  .cookie-text { font-size: 0.875rem; }
-  .cookie-prefs { grid-template-columns: minmax(0, 1fr); }
-  .cookie-actions { gap: 10px; }
-  .cookie-btn { flex: 1 1 100%; min-width: 0; }
+  .cookie-inner { padding: 16px 16px 14px; }
+  .cookie-text { font-size: 0.84rem; line-height: 1.5; }
+  .cookie-prefs { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+  .cookie-actions { gap: 10px; margin-top: 14px; }
+  .cookie-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 12px; font-size: 0.95rem; }
+  .cookie-btn--prefs { order: 1; flex-basis: 100%; }
 }

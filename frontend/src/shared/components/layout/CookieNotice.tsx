@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import './CookieNotice.css';
 
@@ -8,6 +8,8 @@ import './CookieNotice.css';
  * Cookie banner with Preferences / Decline / Accept. The site sets no cookies today, so the wording says so and the
  * choice only governs optional cookies we might add later: anything like that must check readCookieChoice() first
  * and run only when it returns 'accepted' (and the Privacy Policy must be updated with it).
+ * A browser that sends Global Privacy Control counts as "declined" until the visitor chooses otherwise
+ * (California, Colorado, Connecticut and other states require honouring it).
  */
 const CHOICE_KEY = 'hcs_cookie_choice';
 const CHOICE_EVENT = 'hcs:cookie-choice';
@@ -15,13 +17,18 @@ const OPEN_EVENT = 'hcs:cookie-settings';
 
 type Choice = 'accepted' | 'declined';
 
+function hasGpc(): boolean {
+  return typeof navigator !== 'undefined' && (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
 export function readCookieChoice(): Choice | null {
   try {
     const value = localStorage.getItem(CHOICE_KEY);
-    return value === 'accepted' || value === 'declined' ? value : null;
+    if (value === 'accepted' || value === 'declined') return value;
   } catch {
-    return null; // Storage unavailable (private mode, blocked): treat as no choice yet.
+    // Storage unavailable (private mode, blocked): treat as no choice yet.
   }
+  return hasGpc() ? 'declined' : null;
 }
 
 function subscribe(onChange: () => void) {
@@ -47,6 +54,7 @@ export const CookieNotice: React.FC = () => {
   const [reopened, setReopened] = useState(false);
   const [showPrefs, setShowPrefs] = useState(false);
   const [optionalOn, setOptionalOn] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const open = () => {
@@ -55,7 +63,13 @@ export const CookieNotice: React.FC = () => {
       setReopened(true);
     };
     window.addEventListener(OPEN_EVENT, open);
-    return () => window.removeEventListener(OPEN_EVENT, open);
+    // Keyboard and screen reader users land in the banner they just opened from the footer
+    const focusBanner = () => requestAnimationFrame(() => bannerRef.current?.focus());
+    window.addEventListener(OPEN_EVENT, focusBanner);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, open);
+      window.removeEventListener(OPEN_EVENT, focusBanner);
+    };
   }, []);
 
   if (saved !== null && !reopened) return null;
@@ -70,7 +84,7 @@ export const CookieNotice: React.FC = () => {
   };
 
   return (
-    <div className="cookie-banner" role="region" aria-label="Cookie preferences">
+    <div ref={bannerRef} tabIndex={-1} className="cookie-banner" role="region" aria-label="Cookie preferences">
       <div className="cookie-inner">
         <p className="cookie-text">
           We don&rsquo;t use tracking or advertising cookies. If we ever add optional cookies, for example to understand
@@ -96,16 +110,21 @@ export const CookieNotice: React.FC = () => {
                 Off unless you allow them. We don&rsquo;t use any today.
               </span>
             </label>
+            {hasGpc() && (
+              <p className="cookie-gpc">
+                Your browser sends a Global Privacy Control signal, so optional cookies are off unless you turn them on.
+              </p>
+            )}
           </div>
         )}
 
         <div className="cookie-actions">
           {showPrefs ? (
-            <button type="button" className="cookie-btn cookie-btn--outline" onClick={() => save(optionalOn ? 'accepted' : 'declined')}>
+            <button type="button" className="cookie-btn cookie-btn--outline cookie-btn--prefs" onClick={() => save(optionalOn ? 'accepted' : 'declined')}>
               Save preferences
             </button>
           ) : (
-            <button type="button" className="cookie-btn cookie-btn--outline" onClick={() => setShowPrefs(true)}>
+            <button type="button" className="cookie-btn cookie-btn--outline cookie-btn--prefs" onClick={() => setShowPrefs(true)}>
               Preferences
             </button>
           )}
